@@ -3,7 +3,7 @@ import { beforeEach, test } from "node:test";
 import { mockHass, NOW } from "../scripts/screenshots/mock.mjs";
 import { load } from "./load.mjs";
 
-const mc = load(["monthOf", "budgetOf", "totalOf", "paceOf", "pictureOf", "ensureStats", "store", "STRINGS", "ICONS", "sceneSvg", "HIDDEN", "BudgetCard", "BudgetMiniCard", "BudgetMiniCardEditor"]);
+const mc = load(["monthOf", "budgetOf", "totalOf", "paceOf", "pictureOf", "ensureStats", "store", "STRINGS", "ICONS", "sceneSvg", "sceneStyle", "nightColour", "HIDDEN", "BudgetCard", "BudgetMiniCard", "BudgetMiniCardEditor"]);
 const TZ = "Europe/Paris";
 const plain = (x) => JSON.parse(JSON.stringify(x));
 beforeEach(() => mc.store.data.clear());
@@ -178,7 +178,36 @@ test("names are escaped", () => {
 test("the scene: two states by day and by night, no id, no text to translate", () => {
   const all = ["over", "ok"].flatMap((s) => [mc.sceneSvg(s, false), mc.sceneSvg(s, true)]);
   assert.equal(new Set(all).size, 4);
-  for (const s of all) assert.doesNotMatch(s, / id="|NaN|undefined|<text/);
+  for (const s of all) {
+    assert.doesNotMatch(s, / id="|NaN|undefined/);
+    assert.deepEqual([...s.matchAll(/<text[^>]*>([^<]+)/g)].map((m) => m[1]).filter((x) => !/^(\d+|!)$/.test(x)), []);
+  }
+});
+
+test("the scene never gives an amount while the amounts are hidden", () => {
+  const figures = (config) => {
+    const c = card(mc.BudgetCard, config, mockHass());
+    render(c);
+    return c._sceneInfo();
+  };
+  assert.deepEqual([figures({}).amount, figures({}).number], ["•••", "•••"]);
+  assert.match(figures({ hide_amounts: false }).amount, /\d/);
+});
+
+test("the images of the scene: well-formed, darker by night, with the gradients they use", () => {
+  for (const s of ["over", "ok"])
+    for (const night of [false, true]) {
+      const images = [...mc.sceneStyle(s, night).matchAll(/url\("data:image\/svg\+xml,([^"]+)"\)/g)].map((m) => decodeURIComponent(m[1]));
+      assert.equal(images.length, 3);
+      for (const svg of images) {
+        assert.doesNotMatch(svg, /undefined|NaN|\[object/);
+        const ids = new Set([...svg.matchAll(/ id='(\w+)'/g)].map((m) => m[1]));
+        for (const [, id] of svg.matchAll(/url\(#(\w+)\)/g)) assert.ok(ids.has(id), id);
+        assert.equal((svg.match(/<g[ >]/g) || []).length, (svg.match(/<\/g>/g) || []).length);
+      }
+    }
+  assert.notEqual(mc.sceneStyle("over", false), mc.sceneStyle("over", true));
+  assert.equal(mc.nightColour("#ffffff", true), "#363b4a");
 });
 
 test("every language has every text, with the same placeholders", () => {
