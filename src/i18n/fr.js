@@ -40,7 +40,7 @@ export default {
   spent_of: "{spent} dépensés sur {limit}",
   spent: "dépensés ce mois-ci",
   over_name: "{name} dépassé",
-  over_of: "dépassé sur {limit}",
+  over_of: "au-delà de {limit}",
   left_of: "reste sur {limit}",
   over_short: "{v} de dépassement",
   left_short: "{v} restants",

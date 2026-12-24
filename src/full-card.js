@@ -18,6 +18,8 @@ export class BudgetCard extends IllustratedCard {
     super();
     // The amounts asked for with the eye, until the card leaves the page.
     this._shown = null;
+    // The entities of the budget, looked for again only when the registry changes.
+    this._known = null;
   }
 
   static getConfigElement() {
@@ -41,9 +43,11 @@ export class BudgetCard extends IllustratedCard {
   _signature() {
     const h = this._hass;
     const own = (Array.isArray(this._config.envelopes) ? this._config.envelopes : []).flatMap((e) => [e?.spent, e?.limit]);
-    const ids = Object.values(h.entities || {})
-      .filter((e) => e.platform === "actualbudget" || e.platform === "firefly_iii")
-      .map((e) => e.entity_id);
+    if (this._known?.entities !== h.entities) {
+      const mine = Object.values(h.entities || {}).filter((e) => e.platform === "actualbudget" || e.platform === "firefly_iii");
+      this._known = { entities: h.entities, ids: mine.map((e) => e.entity_id) };
+    }
+    const { ids } = this._known;
     return [h.language, h.locale, h.themes?.darkMode, h.devices, h.entities, store.rev, Math.floor(this._now() / 600000), ...[...ids, ...own, ...Object.values(this._config.limits || {})].map((id) => h.states?.[id])];
   }
 

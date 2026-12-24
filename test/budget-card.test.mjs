@@ -119,6 +119,27 @@ test("no amount shows until it is asked for, in the text or anywhere in the page
   assert.doesNotMatch(text(render(el)), /€/);
 });
 
+test("the registry is looked through again only when it changes", () => {
+  const el = card(mc.BudgetCard);
+  const { entities } = el._hass;
+  let read = 0;
+  const watched = () => new Proxy(entities, { ownKeys: (t) => {
+        read++;
+        return Reflect.ownKeys(t);
+      } });
+  el._hass = { ...el._hass, entities: watched() };
+  const first = el._signature();
+  el._hass = { ...el._hass, states: { ...el._hass.states, "light.x": { state: "on" } } };
+  assert.deepEqual(el._signature(), first);
+  assert.equal(read, 1);
+  const [id] = el._known.ids;
+  el._hass = { ...el._hass, states: { ...el._hass.states, [id]: { state: "new" } } };
+  assert.notDeepEqual(el._signature(), first);
+  el._hass = { ...el._hass, entities: watched() };
+  el._signature();
+  assert.equal(read, 2);
+});
+
 test("amounts: the currency of the language, the cents as an option, an unknown unit after the number", () => {
   const el = card(mc.BudgetCard, { ...shown, decimals: true });
   assert.match(text(render(el)), /€42\.25 a day/);

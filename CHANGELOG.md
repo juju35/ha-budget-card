@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.1.1 - 2026-12-24
+
+### Fixes
+
+- French and Spanish: what an envelope goes over is told in plain words
+
+### Performance
+
+- The entities of the home are no longer all looked through at each change of a state
+
 ## 1.1.0 - 2026-12-24
 
 ### Features
