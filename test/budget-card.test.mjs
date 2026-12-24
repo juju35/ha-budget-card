@@ -25,9 +25,9 @@ const click = (el, action, arg = "") => el._click({ composedPath: () => [{ datas
 const shown = { hide_amounts: false };
 
 test("the month in Home Assistant's time zone, today counted in the days left", () => {
-  assert.deepEqual(plain(mc.monthOf(NOW, TZ)), { start: Date.parse("2026-06-01T00:00:00+02:00"), length: 30, today: 23, left: 8, key: "202606" });
+  assert.deepEqual(plain(mc.monthOf(NOW, TZ)), { start: Date.parse("2026-06-01T00:00:00+02:00"), length: 30, today: 23, left: 8 });
   // Still the last evening of February in New York, a leap year.
-  assert.deepEqual(plain(mc.monthOf(Date.parse("2028-03-01T02:00:00Z"), "America/New_York")), { start: Date.parse("2028-02-01T00:00:00-05:00"), length: 29, today: 29, left: 1, key: "202802" });
+  assert.deepEqual(plain(mc.monthOf(Date.parse("2028-03-01T02:00:00Z"), "America/New_York")), { start: Date.parse("2028-02-01T00:00:00-05:00"), length: 29, today: 29, left: 1 });
 });
 
 test("Actual Budget: what is left holds what was carried over; closed accounts and old categories are left out", () => {
@@ -163,6 +163,8 @@ test("the mini card", () => {
 
 test("pictures from the name, in several languages", () => {
   const pic = { Courses: "cart", Lebensmittel: "cart", Restaurants: "food", Voiture: "car", Loyer: "home", Santé: "health", École: "school", Продукты: "cart", Vacances: "travel", Whatever: "badge" };
+  // A short word is looked for whole: neither the « eau » of a « cadeau » nor the « auto » of « automne ».
+  Object.assign(pic, { Cadeau: "gift", Bureau: "badge", Parents: "badge", Training: "sport", Automne: "badge", Climat: "badge", Eau: "energy", Train: "bus" });
   for (const [name, icon] of Object.entries(pic)) assert.equal(mc.pictureOf(name), mc.ICONS[icon], name);
 });
 

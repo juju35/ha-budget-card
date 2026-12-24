@@ -21,18 +21,18 @@ export const monthOf = (now, timeZone) => {
   const utc = Date.UTC(p.year, p.month - 1, 1);
   const q = parts(utc);
   const start = utc - (Date.UTC(q.year, q.month - 1, q.day, q.hour, q.minute, q.second) - utc);
-  return { start, length, today: p.day, left: length - p.day + 1, key: `${p.year}${String(p.month).padStart(2, "0")}` };
+  return { start, length, today: p.day, left: length - p.day + 1 };
 };
 
 // The picture of an envelope, from its name in the languages of the card: the first rule that knows a word of it.
 const WORDS = [
   ["food", /restaurant|dining|eating|cantine|canteen|ristorant|essen gehen|takeaway|ресторан|εστιατ|étterem/],
-  ["cart", /course|grocer|food|supermar|aliment|lebensmittel|einkauf|spesa|boodschap|mat\b|jedzenie|zakupy|продукт|хран|potravin|hrana|hrană|élelmiszer|pārtik|τρόφιμα/],
-  ["bus", /transport|bus\b|metro|train|bahn|tåg|tog\b|транспорт|vlak/],
-  ["car", /voiture|car\b|auto|fuel|essence|carburant|gas\b|benzin|coche|gasolina|carro|bil\b|samoch|машин|кола|autó|αυτοκίν/],
-  ["energy", /électric|electric|energy|énergie|energie|strom|gaz\b|water|eau\b|utilit|luz\b|bollett|prąd|электр|ρεύμα/],
+  ["cart", /course|grocer|food|supermar|aliment|lebensmittel|einkauf|spesa|boodschap|\bmat\b|jedzenie|zakupy|продукт|хран|potravin|hrana|hrană|élelmiszer|pārtik|τρόφιμα/],
+  ["bus", /transport|\bbus\b|metro|\btrains?\b|bahn|tåg|\btog\b|транспорт|vlak/],
+  ["car", /voiture|\bcars?\b|\bauto\b|fuel|essence|carburant|\bgas\b|benzin|coche|gasolina|carro|\bbil\b|samoch|машин|кола|autó|αυτοκίν/],
+  ["energy", /électric|electric|energy|énergie|energie|strom|gaz\b|water|\beau\b|utilit|luz\b|bollett|prąd|электр|ρεύμα/],
   ["phone", /phone|mobile|télépho|internet|handy|telefon|teléfono|интернет|телефон|τηλέφ/],
-  ["home", /maison|home|house|rent|loyer|mortgage|logement|haus|miete|casa|huis|huur|hus\b|dom\b|дом|жиль|lakás|σπίτι/],
+  ["home", /maison|home|house|\brent\b|loyer|mortgage|logement|haus|miete|casa|huis|huur|\bhus\b|\bdom\b|дом|жиль|lakás|σπίτι/],
   ["health", /sant|health|doctor|pharma|médec|gesundheit|salud|salute|saúde|gezond|sundhed|hälsa|zdrow|здоров|egészség|υγεία/],
   ["school", /école|school|études|education|schule|bildung|escuela|scuola|skole|skola|szkoł|школ|iskola|σχολ/],
   ["child", /enfant|child|kids|bébé|baby|kinder|niños|bambin|børn|barn|dzieci|дет|gyerek|παιδ/],
@@ -40,7 +40,7 @@ const WORDS = [
   ["clothes", /vêtement|cloth|kleidung|ropa|vestit|roupa|kleding|tøj|kläder|ubran|одежд|ruha|ρούχα/],
   ["insurance", /assurance|insurance|versicher|seguro|assicur|verzeker|forsik|försäk|ubezp|страхов|biztos|ασφάλ/],
   ["pet", /animal|animaux|pets?\b|haustier|mascota|huisdier|kæledyr|husdjur|zwierz|питом|állat|κατοικ/],
-  ["sport", /sport|gym|fitness|спорт|γυμν/],
+  ["sport", /sport|training|gym|fitness|спорт|γυμν/],
   ["tv", /abonnement|subscri|streaming|abo\b|suscrip|abbona|assinat|prenumer|подпис|előfiz|συνδρ/],
   ["repair", /travaux|repair|bricol|repara|garten|jardin|garden|remont|ремонт|felújít|επισκευ/],
   ["gift", /loisir|leisure|fun\b|cadeau|gift|freizeit|geschenk|ocio|regal|tempo libero|lazer|vrije tijd|fritid|gave|rozryw|prezent|развлеч|подар|szabadidő|ajándék|ψυχαγ|δώρ/],
@@ -70,7 +70,7 @@ const found = (hass) => {
         // The state is what is left, what was carried over included; an expense is negative.
         const spent = Math.max(0, -(num(a.current_spent) ?? 0));
         const limit = value === null ? null : value + spent;
-        envelopes.push({ id: e.entity_id, name: name.replace(/^.*?budget_/i, ""), spent, limit, unit, month: String(a.current_month || ""), spentAt: (s) => limit - s });
+        envelopes.push({ id: e.entity_id, name: name.replace(/^.*?budget_/i, ""), spent, limit, unit, spentAt: (s) => limit - s });
       } else if ("off_budget" in a && !a.closed && value !== null) accounts.push({ id: e.entity_id, name, value, unit, kind: a.off_budget ? "piggy" : "bank" });
       continue;
     }
