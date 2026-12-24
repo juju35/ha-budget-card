@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.1.0 - 2026-12-24
+
+### Features
+
+- The header is drawn anew: the piggy bank, a box of envelopes filled with notes, the jar of savings and the spice shelf, by day and by night
+- The calendar of the header crosses out the days gone, the receipt and the calculator give what is left to spend, hidden along with the other amounts
+
 ## 1.0.0 - 2026-12-24
 
 ### Features

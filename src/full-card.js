@@ -101,6 +101,16 @@ export class BudgetCard extends IllustratedCard {
     return this._over.length ? "over" : "ok";
   }
 
+  // The month of the calendar, and what is left on the receipt and the calculator, dots while the amounts are hidden.
+  _sceneInfo() {
+    const { today, length } = this._month;
+    const month = this._date(this._now(), { month: "short" }).replace(/\./g, "").toLocaleUpperCase(this._loc());
+    const left = this._total?.left;
+    if (left === undefined) return { month, today, days: length };
+    const hidden = this._hidden();
+    return { month, today, days: length, amount: hidden ? "•••" : this._money(left), number: hidden ? "•••" : this._num(Math.round(left), { useGrouping: false }), short: left < 0 };
+  }
+
   _headButtons() {
     const hidden = this._hidden();
     return this._tool("eye", hidden ? ICONS.eye : ICONS.eyeOff, this._t(hidden ? "show_them" : "hide_them"), ` aria-pressed="${!hidden}"`);

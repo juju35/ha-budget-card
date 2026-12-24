@@ -47,7 +47,7 @@ It works on top of [Actual Budget](https://github.com/jlvcm/ha-actualbudget), [F
 - **Accounts** with their balance, at the bottom
 - **Amounts hidden** at first, replaced by dots everywhere in the page; the eye shows them until the card leaves the screen. The percentages stay
 - Pictures chosen from the names of the categories, in the languages of the card, or yours with `icons`
-- The header follows the month: a coin falls into the piggy bank when all is well, the piggy bank worries when an envelope is overspent
+- The header follows the month: a coin falls into the piggy bank when all is well, the piggy bank worries when an envelope is overspent; the receipt and the calculator give what is left, hidden with the other amounts
 
 ### Budget Mini Card
 
