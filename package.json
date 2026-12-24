@@ -1,6 +1,6 @@
 {
   "name": "ha-budget-card",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Budget card for Home Assistant, for Actual Budget, Firefly III or any sensor: envelopes, monthly pace and accounts, under an illustrated kitchen table.",
   "repository": {
     "type": "git",
