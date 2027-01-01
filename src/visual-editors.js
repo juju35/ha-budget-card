@@ -4,7 +4,7 @@
 import { lang, t } from "./helpers.js";
 
 // Options on by default (left out of the YAML while on).
-export const ON_BY_DEFAULT = ["show_title", "show_subtitle", "hide_amounts", "show_pace", "show_accounts", "illustration", "zoom"];
+export const ON_BY_DEFAULT = ["show_title", "show_subtitle", "hide_amounts", "show_pace", "show_accounts", "illustration", "animations", "zoom"];
 export const DEFAULTS = { illustration_theme: "auto", max: 6, decimals: false };
 // The options whose name is said with a text of the card.
 const LABELS = { title: "ed_title", show_pace: "pace" };
@@ -32,7 +32,7 @@ export class BudgetCardEditor extends HTMLElement {
 
   _schema() {
     const tr = (k) => t(this._hass, this._config, k);
-    const toggles = ["show_title", "show_subtitle", "hide_amounts", "decimals", "show_pace", "show_accounts", "illustration"];
+    const toggles = ["show_title", "show_subtitle", "hide_amounts", "decimals", "show_pace", "show_accounts", "illustration", "animations"];
     if (this.constructor.mini) toggles.push("zoom");
     return [
       { name: "title", selector: { text: {} } },
